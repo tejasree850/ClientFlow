@@ -1,0 +1,23 @@
+# Render Blueprint: backend REST API + MCP server in one web service.
+services:
+  - type: web
+    name: clientflow-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    plan: free            # switch to "starter" so the server never sleeps during reviews
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false       # paste your Atlas string in the Render dashboard
+      - key: CORS_ORIGIN
+        sync: false       # your Vercel URL
+      - key: PUBLIC_APP_URL
+        sync: false       # your Vercel URL
+      - key: MCP_ACCESS_KEY
+        sync: false       # optional
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
